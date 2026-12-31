@@ -94,7 +94,7 @@ done:
     bt_conn_unref(conn);
 }
 
-#if IS_ENABLED(CONFIG_ZMK_DISPLAY) && IS_ENABLED(CONFIG_SHIELD_NICE_VIEW)
+#if IS_ENABLED(CONFIG_ZMK_DISPLAY) && IS_ENABLED(CONFIG_SHIELD_NICE_VIEW) && IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_STATUS)
 #include <stdio.h>
 #include <lvgl.h>
 #include <zmk/display.h>

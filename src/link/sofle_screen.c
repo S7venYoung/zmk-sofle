@@ -228,7 +228,7 @@ static void render_custom(const struct sf_theme_data *t, const struct view_state
     }
     /* Overlay 3: output */
     if (a[14] != 255u) {
-        char otxt[6];
+        char otxt[8];
         if (!s->connected) strcpy(otxt, "--");
         else if (s->usb) strcpy(otxt, "USB");
         else snprintk(otxt, sizeof(otxt), "BLE%u", (unsigned)(s->ble_prof + 1u));

@@ -351,7 +351,7 @@ int sofle_theme_set_selected(int32_t theme) {
     if (theme < 0 || theme > 7) return -EINVAL;
     atomic_set(&selected_theme, theme);
     (void)zmk_custom_setting_set_int32(&sofle_theme_setting, theme,
-                                       ZMK_CUSTOM_SETTING_WRITE_PERSIST);
+                                       ZMK_CUSTOM_SETTING_WRITE_MODE_PERSIST);
     sofle_screen_refresh();
     schedule_status_sync(K_MSEC(20));
     return 0;
