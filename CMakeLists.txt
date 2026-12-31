@@ -27,3 +27,23 @@ if(CONFIG_ZMK_SPLIT_ROLE_CENTRAL AND CONFIG_ZMK_STUDIO_TRANSPORT_BLE)
   endif()
   zephyr_link_libraries("-Wl,--wrap=zmk_ble_prof_select" "-Wl,--wrap=bt_conn_le_param_update")
 endif()
+
+if(CONFIG_SOFLE_DISPLAY)
+  target_sources(app PRIVATE
+    src/link/theme_store.c
+    src/link/sofle_screen.c
+  )
+  target_include_directories(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+endif()
+
+if(CONFIG_SOFLE_LINK)
+  target_sources(app PRIVATE
+    src/link/phone.c
+    src/link/usage.c
+    src/link/behavior_link.c
+  )
+  target_include_directories(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+  if(DEFINED SOFLE_FW_REV)
+    target_compile_definitions(app PRIVATE SOFLE_FW_REV="${SOFLE_FW_REV}")
+  endif()
+endif()

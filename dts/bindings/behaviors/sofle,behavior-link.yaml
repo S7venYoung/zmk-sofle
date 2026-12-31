@@ -1,0 +1,3 @@
+description: Sofle Link theme cycle (tap) and BLE enrollment (hold >= 2s/4s/10s)
+compatible: "sofle,behavior-link"
+include: zero_param.yaml
