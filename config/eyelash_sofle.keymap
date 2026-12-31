@@ -76,7 +76,7 @@
         };
 
         sf_link: sf_link {
-            compatible = "sofle,behavior-link";
+            compatible = "zmk,behavior-kb-link";
             #binding-cells = <0>;
             display-name = "Sofle Link";
         };

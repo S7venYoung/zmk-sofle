@@ -10,45 +10,8 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
-    container: zmkfirmware/zmk-build-arm:stable
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-      - name: Host unit tests
-        run: python3 scripts/test_link.py
-      - name: Initialize West workspace
-        run: |
-          west init -l config
-          west update --narrow
-          west zephyr-export
-      - name: Build Right (Peripheral, nice!view)
-        run: |
-          west build -s zmk/app -d build/right -b nice_nano//zmk -- \
-            -DZMK_CONFIG="$GITHUB_WORKSPACE/config" \
-            -DSHIELD="eyelash_sofle_right nice_view" \
-            -DZMK_EXTRA_MODULES="$GITHUB_WORKSPACE"
-      - name: Patch ZMK & Zephyr for Sofle Link (Central BLE id=1)
-        run: python3 scripts/patch_phone.py zmk/app zephyr
-      - name: Build Left (Central, nice!view + Sofle Link + Studio)
-        run: |
-          REV=$(git rev-parse --short HEAD)
-          west build -s zmk/app -d build/left -b nice_nano//zmk -S studio-rpc-usb-uart -- \
-            -DZMK_CONFIG="$GITHUB_WORKSPACE/config" \
-            -DSHIELD="eyelash_sofle_left nice_view" \
-            -DZMK_EXTRA_MODULES="$GITHUB_WORKSPACE" \
-            -DCONFIG_ZMK_STUDIO=y \
-            -DCONFIG_ZMK_STUDIO_LOCKING=n \
-            -DSOFLE_FW_REV="$REV"
-      - name: Collect firmware UF2s
-        run: |
-          mkdir -p firmware
-          cp build/left/zephyr/zmk.uf2 firmware/eyelash_sofle_left-nice_nano-zmk.uf2
-          cp build/right/zephyr/zmk.uf2 firmware/eyelash_sofle_right-nice_nano-zmk.uf2
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sofle-mobile-firmware
-          path: firmware/
-          if-no-files-found: error
+    uses: S7venYoung/zmk-module-keyboard-link/.github/workflows/build-reusable.yml@main
+    with:
+      central-shield: "eyelash_sofle_left nice_view"
+      peripheral-shield: "eyelash_sofle_right nice_view"
+      artifact-name: "sofle-mobile-firmware"

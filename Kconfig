@@ -21,23 +21,3 @@ config EYELASH_ROLLER
       Driver for the roller encoder on the Eyelash Sofle. Unlike the stock
       EC11 driver it copes with the roller switching both of its outputs at
       the same instant on every other detent.
-
-config SOFLE_DISPLAY
-    bool "Sofle dual nice!view custom themes and split theme sync"
-    default n
-    depends on ZMK_DISPLAY
-    depends on ZMK_CUSTOM_SETTINGS
-    help
-      Enables 7 built-in monochrome themes plus custom 160x68 Studio theme
-      storage and split relay synchronization on both Eyelash Sofle halves.
-
-config SOFLE_LINK
-    bool "Sofle Link companion BLE service and 64-key usage logger"
-    default n
-    depends on SOFLE_DISPLAY
-    depends on ZMK_SPLIT_ROLE_CENTRAL
-    depends on BT
-    help
-      Exposes the dedicated Sofle Link BLE identity (id 1) for mobile
-      companion app silent auto-reconnect, daily 64-key stats sync, and
-      dual-screen custom theme upload.
